@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Valentine’s Day Amrita ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 22px;
+      border-radius: 18px;
+      max-width: 92%;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      animation: fadeIn 2s ease;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.05rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-top: 10px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      margin: 10px 0;
+    }
+
+    .heart {
+      font-size: 2.6rem;
+      animation: beat 1.5s infinite;
+    }
+
+    button {
+      margin: 12px 6px;
+      padding: 11px 22px;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #ff4f7a;
+      cursor: pointer;
+    }
+
+    #noBtn {
+      position: relative;
+    }
+
+    #surprise, #valentine-response {
+      display: none;
+      margin-top: 14px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    footer {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 16px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    .burst-heart {
+      position: absolute;
+      pointer-events: none;
+      animation: burst 1.8s ease forwards;
+    }
+
+    .confetti-heart {
+      position: absolute;
+      top: -20px;
+      pointer-events: none;
+      animation: confettiFall 4s linear forwards;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes burst {
+      from { transform: translate(0,0) scale(1); opacity: 1; }
+      to { transform: translate(var(--x), var(--y)) scale(2.5); opacity: 0; }
+    }
+
+    @keyframes confettiFall {
+      from { transform: translateY(0) rotate(0deg); opacity: 1; }
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>Happy Valentine’s Day, Amrita</h1>
+
+    <p>
+      Loving you feels quiet, steady, and certain.
+      It feels like knowing where home is,
+      even when everything else feels unsure.
+    </p>
+
+    <button onclick="showSurprise()">💌 Click for a Surprise</button>
+
+    <div id="surprise">
+      <p>
+        After 2022, when we found our way back to each other in 2024,
+        I never imagined life would bring us this close.
+        But it did, and it means more to me than I can explain.
+      </p>
+
+      <p>
+        Being with you feels natural and safe.
+        Like something that was always meant to be.
+      </p>
+
+      <h2>Will you be my Valentine? 💖</h2>
+      <button onclick="sayYes()">YES ❤️</button>
+      <button id="noBtn" onmouseover="moveNo()">NO 🙃</button>
+    </div>
+
+    <div id="valentine-response">
+      <p>
+        That yes means the world to me,
+        and I’m going to treasure you for the rest of my life.
+      </p>
+      <p>
+        Thank you for being you,
+        and for being part of my life.
+      </p>
+      <p><strong>Happy Valentine’s Day ❤️</strong></p>
+    </div>
+
+    <footer>From Neelabh</footer>
+  </div>
+
+  <script>
+    function showSurprise() {
+      document.getElementById("surprise").style.display = "block";
+    }
+
+    function sayYes() {
+      document.getElementById("valentine-response").style.display = "block";
+      heartExplosion();
+      confettiHearts();
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("noBtn");
+      const x = Math.random() * 140 - 70;
+      const y = Math.random() * 140 - 70;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function heartExplosion() {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+
+      for (let t = 0; t < Math.PI * 2; t += 0.15) {
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+
+        const heart = document.createElement("div");
+        heart.className = "burst-heart";
+        heart.innerHTML = "❤️";
+        heart.style.fontSize = "18px";
+        heart.style.left = cx + "px";
+        heart.style.top = cy + "px";
+        heart.style.setProperty("--x", x * 15 + "px");
+        heart.style.setProperty("--y", y * 15 + "px");
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1800);
+      }
+    }
+
+    function confettiHearts() {
+      const end = Date.now() + 5000;
+      const interval = setInterval(() => {
+        if (Date.now() > end) {
+          clearInterval(interval);
+          return;
+        }
+
+        const heart = document.createElement("div");
+        heart.className = "confetti-heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 14 + 12 + "px";
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, 120);
+    }
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+  </script>
+
+</body>
+</html>
+   
